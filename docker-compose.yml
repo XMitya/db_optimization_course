@@ -1,0 +1,36 @@
+version: '3.1'
+
+services:
+
+  pg-master:
+    container_name: master
+    image: postgres
+    restart: no
+    environment:
+      POSTGRES_DB: "master_db"
+      POSTGRES_USER: "postgres"
+      POSTGRES_PASSWORD: "postgres"
+      PGDATA: "/var/lib/postgresql/data/pgdata"
+    volumes:
+      - master:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  pg-slave:
+    container_name: slave
+    image: postgres
+    restart: no
+    environment:
+      POSTGRES_DB: "slave_db"
+      POSTGRES_USER: "postgres"
+      POSTGRES_PASSWORD: "postgres"
+      PGDATA: "/var/lib/postgresql/data/pgdata"
+    volumes:
+      - slave:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+
+
+volumes:
+  master:
+  slave:
